@@ -1,0 +1,4 @@
+node_modules/
+tests/report/
+.DS_Store
+.vercel

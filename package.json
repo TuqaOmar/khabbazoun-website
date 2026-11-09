@@ -1,0 +1,10 @@
+{
+  "name": "khabbazoun-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "python3 tests/qa_agent.py"
+  },
+  "engines": { "node": ">=18" }
+}
