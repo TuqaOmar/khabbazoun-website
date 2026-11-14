@@ -131,8 +131,7 @@ def run(url):
         check('i18n', 'switch back → Arabic RTL', pg.evaluate('document.documentElement.dir') == 'rtl')
         det = pg.evaluate("(()=>{const d=document.querySelector('#cat-pastries details');d.open=false;d.querySelector('summary').click();return d.open})()")
         check('menu', 'price list expands', det)
-        pill = pg.evaluate("document.querySelector('#openPill .openpill__t').textContent")
-        check('content', 'open/closed pill renders', bool(pill.strip()), pill)
+        check('honesty', 'no unverified rating or open-now pill on page', pg.evaluate("!document.querySelector('#openPill, #reviews, .rev__num')"))
         ctx.close()
 
         # ── 4. Mobile navigation ──

@@ -110,7 +110,7 @@ const galAlt = {
 const GALLERY = gallery.map((g, i) => `<li class="rv" style="--d:${(i % 4) * 60}ms"><figure><img src="img/${g}.webp" alt="${esc(galAlt[g]?.[0] || '')}" data-en-alt="${esc(galAlt[g]?.[1] || '')}" ${wh(g)} loading="lazy" decoding="async"></figure></li>`).join('');
 
 const TICKER = ['مخبوزات طازجة', 'Fresh Bakes', 'حلويات شرقية', 'Oriental Sweets', 'كيك وجاتو', 'Cakes', 'دونات', 'Donuts', 'معمول وبيتيفور', 'Ma’amoul', 'فطور', 'Breakfast']
-  .map((t, i) => `<span${i % 2 ? ' lang="en"' : ''}>${t}</span><i>✦</i>`).join('');
+  .map((t, i) => `<span${i % 2 ? ' lang="en"' : ''}>${t}</span><i>●</i>`).join('');
 
 const FOOT_CATS = categories.map((c) => `<li><a href="#cat-${c.id}" data-en="${esc(c.en)}">${c.ar}</a></li>`).join('');
 
