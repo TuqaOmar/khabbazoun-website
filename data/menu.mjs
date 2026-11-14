@@ -181,4 +181,4 @@ export const featured = {
   ],
 };
 
-export const gallery = ['g-danish','sw-baklava-pist','g-bread','g-shells','pa-zaatar','g-harisseh','g-roses','pf-colored','g-choc','g-rolls','g-nuts','bf-hummus'];
+export const gallery = ['g-almond','sw-baklava-pist','g-bread','g-walnut','pa-cinnamon','g-nammoura','g-cake','sw-ish-lotus','g-sticks','sw-maamoul','g-harisseh','bf-hummus'];

@@ -20,7 +20,7 @@ export const business = {
   whatsapp: '962792222818',                      // confirm: is this number on WhatsApp?
   email: 'alkhabbazounbakery@gmail.com',         // confirm: from a public directory
   instagram: 'alkhabbazounbakery',
-  facebookUrl: '',                               // page name seen: «افران الخبّازون» — paste URL to show the link
+  facebookUrl: 'https://www.facebook.com/KhabbazounBakery',                               // page name seen: «افران الخبّازون» — paste URL to show the link
 
   plusCode: '7VVV+Q7',
   plusCodeFull: '8G4Q7VVV+Q7',

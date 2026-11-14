@@ -100,9 +100,10 @@ const FEATURED = `<ul class="htrack" id="htrack">
 </ul>`;
 
 const galAlt = {
+  'g-almond': ['هريسة باللوز', 'Harisseh with almonds'], 'g-walnut': ['بقلاوة بالجوز', 'Walnut baklava'], 'pa-cinnamon': ['سينابون', 'Cinnamon rolls'], 'g-nammoura': ['نمورة بالقشطة', 'Nammoura with cream'], 'g-cake': ['كيكة شوكولاتة بالفراولة', 'Chocolate cake with strawberries'], 'sw-ish-lotus': ['عش البلبل', 'Bird’s nest sweets'], 'g-sticks': ['أصابع مقرمشة', 'Crunchy sticks'], 'sw-maamoul': ['معمول', 'Ma’amoul'],
   'g-danish': ['معجنات بالشوكولاتة', 'Chocolate pastries'], 'sw-baklava-pist': ['بقلاوة بالفستق الحلبي', 'Pistachio baklava'],
-  'g-bread': ['خبز بالسمسم', 'Sesame bread'], 'g-shells': ['حلويات بالفستق', 'Pistachio sweets'], 'pa-zaatar': ['معجنات زعتر', 'Za’atar pastries'],
-  'g-harisseh': ['هريسة بالفستق', 'Harisseh with pistachio'], 'g-roses': ['حلويات ملفوفة على لوح خشب', 'Rolled sweets on a wooden board'],
+  'g-bread': ['خبز طازج', 'Fresh bread'], 'g-shells': ['حلويات بالفستق', 'Pistachio sweets'], 'pa-zaatar': ['معجنات زعتر', 'Za’atar pastries'],
+  'g-harisseh': ['هريسة', 'Harisseh'], 'g-roses': ['حلويات ملفوفة على لوح خشب', 'Rolled sweets on a wooden board'],
   'pf-colored': ['بيتيفور ملوّن', 'Colorful petit fours'], 'g-choc': ['حلويات مغطّاة بالشوكولاتة', 'Chocolate-dipped sweets'],
   'g-rolls': ['خبز طري وكروسان', 'Soft rolls and croissant'], 'g-nuts': ['حلويات بالمكسرات', 'Nut sweets'], 'bf-hummus': ['صحن حمّص', 'A plate of hummus'],
 };
