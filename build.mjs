@@ -1,10 +1,23 @@
 // Build: renders data/*.mjs into src/index.src.html → index.html (static, SEO-friendly HTML).
 // Usage:  node build.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
-import { categories, featured, gallery } from './data/menu.mjs';
-import { business as B } from './data/business.mjs';
+// Usage:  node build.mjs shops/<slug> [--preview]
+//   --preview → noindex + robots Disallow (private preview links for prospects)
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { resolve, basename } from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
-const dims = JSON.parse(readFileSync(new URL('./data/img-dims.json', import.meta.url)));
+const ENGINE = fileURLToPath(new URL('.', import.meta.url));
+const shopArg = process.argv[2];
+if (!shopArg) { console.error('Usage: node build.mjs shops/<slug> [--preview]'); process.exit(1); }
+const SHOP = resolve(shopArg);
+const PREVIEW = process.argv.includes('--preview');
+const imp = (f) => import(pathToFileURL(resolve(SHOP, 'data', f)).href);
+const { categories, featured, gallery, galleryAlt = {} } = await imp('menu.mjs');
+const { business: B } = await imp('business.mjs');
+const { copy: C } = await imp('copy.mjs');
+const OUT = resolve(ENGINE, 'dist', basename(SHOP));
+
+const dims = JSON.parse(readFileSync(resolve(SHOP, 'data', 'img-dims.json')));
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const wh = (k) => dims[k] ? `width="${dims[k][0]}" height="${dims[k][1]}"` : '';
 const pad = (n) => String(n).padStart(2, '0');
@@ -36,6 +49,7 @@ const ITEM_COUNT = Math.floor(categories.reduce((a, c) => a + count(c), 0) / 10)
 
 // ── Category bento (colour-blocked cards) ──
 const TILE_TONE = { breakfast: 'saffron', pastries: 'honey', sweets: 'teal', cakes: 'espresso', donuts: 'rose', maamoul: 'cream', drinks: 'mint' };
+const TONES = ['saffron', 'honey', 'teal', 'espresso', 'rose', 'cream', 'mint'];
 const CAT_TILES = categories.map((c, i) => {
   const n = count(c);
   const meta = c.placeholder
@@ -45,7 +59,7 @@ const CAT_TILES = categories.map((c, i) => {
   const media = c.placeholder
     ? `<span class="tile__ph" aria-hidden="true">${I.CUP}</span>`
     : `<img src="img/${c.image}.webp" alt="${esc(c.imageAltAr)}" data-en-alt="${esc(c.imageAltEn)}" ${wh(c.image)} loading="lazy">`;
-  return `<li class="tile tile--${c.id} tone-${TILE_TONE[c.id]} rv${c.placeholder ? ' tile--ph' : ''}" style="--d:${i * 60}ms"><a href="#cat-${c.id}"><span class="tile__top"><span class="tile__no" dir="ltr">${pad(i + 1)}</span><span class="tile__arr" aria-hidden="true">${I.ARROW}</span></span><figure>${media}</figure><span class="tile__t" data-en="${esc(c.en)}">${c.ar}</span>${meta}</a></li>`;
+  return `<li class="tile tile--${c.id} tone-${TILE_TONE[c.id] || TONES[i % TONES.length]} rv${c.placeholder ? ' tile--ph' : ''}" style="--d:${i * 60}ms"><a href="#cat-${c.id}"><span class="tile__top"><span class="tile__no" dir="ltr">${pad(i + 1)}</span><span class="tile__arr" aria-hidden="true">${I.ARROW}</span></span><figure>${media}</figure><span class="tile__t" data-en="${esc(c.en)}">${c.ar}</span>${meta}</a></li>`;
 }).join('');
 
 // ── Hero product reel (all real product photos) ──
@@ -80,7 +94,7 @@ const MENU = categories.map((c, i) => {
     </article>`;
   }
   const prices = n
-    ? `<details class="pl rv"${i === 1 ? '' : ''}><summary><span class="pl__s"><span data-en="Full price list">قائمة الأسعار الكاملة</span> · <b dir="ltr">${n}</b> <span data-en="items">صنف</span></span><span class="pl__chev" aria-hidden="true"></span></summary><div class="pl__body">${c.priceGroups.map(group).join('')}<p class="pl__src" data-en="As printed on Khabbazoun's published menu board. Prices in Jordanian dinars and subject to change.">حسب لوحة المنيو المنشورة من الخبّازون. الأسعار بالدينار الأردني وقابلة للتغيير.</p></div></details>`
+    ? `<details class="pl rv"${i === 1 ? '' : ''}><summary><span class="pl__s"><span data-en="Full price list">قائمة الأسعار الكاملة</span> · <b dir="ltr">${n}</b> <span data-en="items">صنف</span></span><span class="pl__chev" aria-hidden="true"></span></summary><div class="pl__body">${c.priceGroups.map(group).join('')}<p class="pl__src" data-en="${esc(C.priceSourceEn)}">${C.priceSourceAr}</p></div></details>`
     : `<p class="mcat__note rv"><span data-en="${esc(c.priceNoteEn)}">${c.priceNoteAr}</span> <a href="tel:${B.phoneIntl}" dir="ltr">${B.phoneDisplay}</a></p>`;
   return `<article class="mcat" id="cat-${c.id}" data-cat="${c.id}">${head}
     <div class="mcat__body">
@@ -99,17 +113,10 @@ const FEATURED = `<ul class="htrack" id="htrack">
   <li class="hcard hcard--cta"><a href="#menu"><span data-en="See the full menu">شوفوا المنيو كامل</span>${I.ARROW}</a></li>
 </ul>`;
 
-const galAlt = {
-  'g-almond': ['هريسة باللوز', 'Harisseh with almonds'], 'g-walnut': ['بقلاوة بالجوز', 'Walnut baklava'], 'pa-cinnamon': ['سينابون', 'Cinnamon rolls'], 'g-nammoura': ['نمورة بالقشطة', 'Nammoura with cream'], 'g-cake': ['كيكة شوكولاتة بالفراولة', 'Chocolate cake with strawberries'], 'sw-ish-lotus': ['عش البلبل', 'Bird’s nest sweets'], 'g-sticks': ['أصابع مقرمشة', 'Crunchy sticks'], 'sw-maamoul': ['معمول', 'Ma’amoul'],
-  'g-danish': ['معجنات بالشوكولاتة', 'Chocolate pastries'], 'sw-baklava-pist': ['بقلاوة بالفستق الحلبي', 'Pistachio baklava'],
-  'g-bread': ['خبز طازج', 'Fresh bread'], 'g-shells': ['حلويات بالفستق', 'Pistachio sweets'], 'pa-zaatar': ['معجنات زعتر', 'Za’atar pastries'],
-  'g-harisseh': ['هريسة', 'Harisseh'], 'g-roses': ['حلويات ملفوفة على لوح خشب', 'Rolled sweets on a wooden board'],
-  'pf-colored': ['بيتيفور ملوّن', 'Colorful petit fours'], 'g-choc': ['حلويات مغطّاة بالشوكولاتة', 'Chocolate-dipped sweets'],
-  'g-rolls': ['خبز طري وكروسان', 'Soft rolls and croissant'], 'g-nuts': ['حلويات بالمكسرات', 'Nut sweets'], 'bf-hummus': ['صحن حمّص', 'A plate of hummus'],
-};
+const galAlt = galleryAlt;
 const GALLERY = gallery.map((g, i) => `<li class="rv" style="--d:${(i % 4) * 60}ms"><figure><img src="img/${g}.webp" alt="${esc(galAlt[g]?.[0] || '')}" data-en-alt="${esc(galAlt[g]?.[1] || '')}" ${wh(g)} loading="lazy" decoding="async"></figure></li>`).join('');
 
-const TICKER = ['مخبوزات طازجة', 'Fresh Bakes', 'حلويات شرقية', 'Oriental Sweets', 'كيك وجاتو', 'Cakes', 'دونات', 'Donuts', 'معمول وبيتيفور', 'Ma’amoul', 'فطور', 'Breakfast']
+const TICKER = C.ticker
   .map((t, i) => `<span${i % 2 ? ' lang="en"' : ''}>${t}</span><i>●</i>`).join('');
 
 const FOOT_CATS = categories.map((c) => `<li><a href="#cat-${c.id}" data-en="${esc(c.en)}">${c.ar}</a></li>`).join('');
@@ -119,29 +126,31 @@ const r = B.rating.value;
 const STARS = [1, 2, 3, 4, 5].map((i) => star(r >= i ? 'currentColor' : r >= i - 0.5 ? 'url(#hs)' : 'none')).join('');
 
 const BRAND = B.logoSrc
-  ? `<img src="${B.logoSrc}" alt="الخبّازون — KHABBAZOUN Bakery" class="brand__logo" ${wh('logo')}>`
-  : `<span class="brand__ar">الخبّازون</span><span class="brand__en" lang="en">KHABBAZOUN · BAKERY</span>`;
+  ? `<img src="${B.logoSrc}" alt="${esc(C.logoAlt)}" class="brand__logo" ${wh('logo')}>`
+  : `<span class="brand__ar">${C.brandAr}</span><span class="brand__en" lang="en">${C.brandEn}</span>`;
 
 const FB_BTN = B.facebookUrl ? `<a class="btn btn--line" href="${B.facebookUrl}" target="_blank" rel="noopener">${I.FB}<span>Facebook</span></a>` : '';
 
 // ── Structured data (no ratings — per policy, never add unverifiable review data) ──
 const site = B.siteUrl.replace(/\/$/, '');
 const jsonld = {
-  '@context': 'https://schema.org', '@type': 'Bakery',
-  name: 'الخبّازون — KHABBAZOUN', alternateName: ['أفران الخبّازون', 'Khabbazoun Bakery', 'Al Khabbazoun Bakery'],
-  description: 'مخبز في جرش: معجنات، حلويات شرقية، كيك، دونات، معمول وفطور.',
+  '@context': 'https://schema.org', '@type': C.schema.type,
+  name: C.schema.name, alternateName: C.schema.alternateName,
+  description: C.schema.description,
   telephone: B.phoneIntl, email: B.email,
   ...(site ? { url: site + '/', image: site + '/img/og.jpg' } : {}),
-  address: { '@type': 'PostalAddress', addressLocality: 'Jerash', addressRegion: 'Jerash Governorate', addressCountry: 'JO' },
+  address: { '@type': 'PostalAddress', addressLocality: C.schema.locality, addressRegion: C.schema.region, addressCountry: 'JO' },
   geo: { '@type': 'GeoCoordinates', latitude: B.geo.lat, longitude: B.geo.lng },
   hasMap: B.mapsUrl,
   ...(site ? { logo: site + '/img/logo.webp' } : {}),
-  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: B.hours.open, closes: '23:59' }],
-  servesCuisine: ['Middle Eastern', 'Bakery', 'Desserts'], currenciesAccepted: 'JOD',
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: B.hours.open, closes: B.hours.close === '24:00' ? '23:59' : B.hours.close }],
+  servesCuisine: C.schema.cuisine, currenciesAccepted: 'JOD',
   sameAs: [`https://www.instagram.com/${B.instagram}/`, ...(B.facebookUrl ? [B.facebookUrl] : [])],
 };
 
-let html = readFileSync(new URL('./src/index.src.html', import.meta.url), 'utf8');
+let html = readFileSync(resolve(ENGINE, 'src', 'index.src.html'), 'utf8');
+const THEME = B.theme ? `<style>:root{${Object.entries(B.theme).map(([k, v]) => `--${k}:${v}`).join(';')}}</style>` : '';
+const inset = C.insetImg.replace(/^img\/|\.webp$/g, '');
 const map = {
   CANONICAL: site ? `<link rel="canonical" href="${site}/">` : '<!-- canonical: set business.siteUrl -->',
   OGURL: site ? `<meta property="og:url" content="${site}/">` : '',
@@ -151,16 +160,25 @@ const map = {
   PLUS: B.plusCode, ADDRESS_AR: B.addressAr, ADDRESS_EN: esc(B.addressEn), MAPS_URL: B.mapsUrl, MAPS_EMBED: B.mapsEmbed,
   RATING: r.toFixed(1), RATING_COUNT: B.rating.count,
   ...Object.fromEntries(Object.entries(I).map(([k, v]) => ['I_' + k, v])),
+  ROBOTS: PREVIEW ? 'noindex, nofollow' : 'index, follow', THEME,
+  INSET_WH: wh(inset),
+  HTML_ATTRS: `data-title-en="${esc(C.titleEn)}" data-desc-en="${esc(C.descEn)}" data-map-ar="${esc(C.mapTitleAr)}" data-map-en="${esc(C.mapTitleEn)}"`,
 };
+html = html.replace(/\{\{C:([A-Za-z0-9_]+)\}\}/g, (m, k) => { if (!(k in C)) { console.error('Missing copy key:', k); process.exit(1); } return C[k]; });
 html = html.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in map ? map[k] : m));
 html = html.replace(/\{\{([WH])_([a-z0-9-]+)\}\}/g, (m, wOrH, k) => dims[k] ? dims[k][wOrH === 'W' ? 0 : 1] : '');
 const left = html.match(/\{\{[^}]+\}\}/g);
 if (left) { console.error('Unresolved placeholders:', [...new Set(left)]); process.exit(1); }
-writeFileSync(new URL('./index.html', import.meta.url), html);
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+for (const d of ['css', 'js']) cpSync(resolve(ENGINE, d), resolve(OUT, d), { recursive: true });
+cpSync(resolve(SHOP, 'img'), resolve(OUT, 'img'), { recursive: true });
+writeFileSync(resolve(OUT, 'index.html'), html);
+writeFileSync(resolve(OUT, '_headers'), readFileSync(resolve(ENGINE, 'src', '_headers'), 'utf8'));
 
 // sitemap / robots
 const sm = site ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n`
   : `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Set business.siteUrl in data/business.mjs and rebuild to populate. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n`;
-writeFileSync(new URL('./sitemap.xml', import.meta.url), sm);
-writeFileSync(new URL('./robots.txt', import.meta.url), `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`);
-console.log('Built index.html ·', categories.length, 'categories ·', categories.reduce((a, c) => a + count(c), 0), 'priced items');
+writeFileSync(resolve(OUT, 'sitemap.xml'), sm);
+writeFileSync(resolve(OUT, 'robots.txt'), PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`);
+console.log(`Built ${OUT}${PREVIEW ? ' (preview, noindex)' : ''} ·`, categories.length, 'categories ·', categories.reduce((a, c) => a + count(c), 0), 'priced items');

@@ -12,10 +12,7 @@
   /* ── Language (AR default / EN) ── */
   const META = {
     ar: { title: document.title, desc: $('meta[name="description"]')?.content },
-    en: {
-      title: 'Khabbazoun Jerash | Bakery, Pastries, Sweets & Breakfast in Jerash, Jordan',
-      desc: 'Khabbazoun bakery in Jerash, Jordan: fresh daily pastries, oriental sweets, cakes, donuts, ma’amoul, petit fours and breakfast. See the menu and prices, or call 079 222 2818.',
-    },
+    en: { title: root.dataset.titleEn, desc: root.dataset.descEn },
   };
   const ATTRS = ['aria-label', 'alt', 'placeholder'];
   function setLang(lang, persist = true) {
@@ -180,7 +177,7 @@
       if (!en[0].isIntersecting) return;
       const f = document.createElement('iframe');
       f.src = frame.dataset.src; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.title = root.lang === 'en' ? 'Khabbazoun location on Google Maps' : 'موقع الخبّازون على خرائط Google';
+      f.title = root.lang === 'en' ? root.dataset.mapEn : root.dataset.mapAr;
       frame.appendChild(f);
       mio.disconnect();
     }, { rootMargin: '200px' });

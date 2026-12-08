@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" {{HTML_ATTRS}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الخبّازون جرش | أفران الخبّازون — معجنات، حلويات وفطور في جرش</title>
-<meta name="description" content="أفران الخبّازون في جرش: معجنات طازجة يوميًا، حلويات شرقية، كيك وجاتو، دونات، معمول وبيتيفور وفطور. شوفوا المنيو والأسعار وتواصلوا معنا على 0792222818.">
-<meta name="keywords" content="خبازون جرش, أفران الخبازون, مخابز جرش, معجنات جرش, فطور في جرش, حلويات جرش, Khabbazoun Jerash, Bakery in Jerash Jordan">
-<meta name="theme-color" content="#1E7A72">
-<meta name="robots" content="index, follow">
+<title>{{C:title}}</title>
+<meta name="description" content="{{C:metaDesc}}">
+<meta name="keywords" content="{{C:keywords}}">
+<meta name="theme-color" content="{{C:themeColor}}">
+<meta name="robots" content="{{ROBOTS}}">
 {{CANONICAL}}
 <link rel="alternate" hreflang="ar" href="{{SITE}}/">
 <link rel="alternate" hreflang="en" href="{{SITE}}/#en">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="الخبّازون — KHABBAZOUN">
-<meta property="og:title" content="الخبّازون | مخبوزاتنا طازجة ويومية">
-<meta property="og:description" content="معجنات، حلويات شرقية، كيك، دونات وفطور — من أفران الخبّازون في جرش.">
+<meta property="og:site_name" content="{{C:ogSiteName}}">
+<meta property="og:title" content="{{C:ogTitle}}">
+<meta property="og:description" content="{{C:ogDesc}}">
 <meta property="og:locale" content="ar_JO">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="{{SITE}}/img/og.jpg">
@@ -25,10 +25,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-bread.webp">
+<link rel="preload" as="image" href="{{C:heroImg}}">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/v2.css">
+{{THEME}}
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-loaded')},3200)</script>
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
@@ -41,7 +42,7 @@
 <!-- ═══════════ HEADER ═══════════ -->
 <header class="hdr" id="hdr">
   <div class="hdr__in wrap">
-    <a href="#home" class="brand" aria-label="الخبّازون — الصفحة الرئيسية" data-en-aria-label="Khabbazoun — home">
+    <a href="#home" class="brand" aria-label="{{C:ariaHome}}" data-en-aria-label="{{C:ariaHomeEn}}">
       {{BRAND}}
     </a>
     <nav class="nav" aria-label="القائمة الرئيسية" data-en-aria-label="Main navigation">
@@ -82,8 +83,8 @@
 <!-- ═══════════ HERO ═══════════ -->
 <section class="hero" id="home" aria-labelledby="heroTitle">
   <div class="wrap hero__copy">
-    <h1 id="heroTitle" class="hero__title rv" data-en="Freshly Baked. <em>Made to Delight.</em>">الطعم اللي يبدأ <em>منه يومك</em></h1>
-    <p class="hero__lead rv" data-en="Discover a delicious selection of freshly prepared breakfast, pastries, sweets, and more — in Jerash.">من أول لقمة فطور، لأطيب المعجنات والحلويات… نخبز لكم لحظات مليانة طعم، بجرش.</p>
+    <h1 id="heroTitle" class="hero__title rv" data-en="{{C:heroTitleEn}}">{{C:heroTitleAr}}</h1>
+    <p class="hero__lead rv" data-en="{{C:heroLeadEn}}">{{C:heroLeadAr}}</p>
     <div class="hero__cta rv">
       <a class="btn btn--dark btn--lg" href="#menu"><span data-en="Explore the Menu">اكتشفوا المنيو</span>{{I_ARROW}}</a>
       <a class="btn btn--line btn--lg" href="tel:{{PHONE_INTL}}">{{I_PHONE}}<span data-en="Call to order">اطلبوا بالتلفون</span></a>
@@ -94,7 +95,7 @@
     <svg class="hero__seal" viewBox="0 0 200 200">
       <defs><path id="sealPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
       <circle cx="100" cy="100" r="98" />
-      <text text-anchor="middle"><textPath href="#sealPath" startOffset="50%" id="sealText" data-en="FRESH &amp; DAILY · KHABBAZOUN · JERASH ·">مخبوزاتنا طازجة ويومية · الخبّازون · جرش ·</textPath></text>
+      <text text-anchor="middle"><textPath href="#sealPath" startOffset="50%" id="sealText" data-en="{{C:sealEn}}">{{C:sealAr}}</textPath></text>
       <g class="hero__seal-mark"><path d="M100 70v60M100 84c-8-2-12-8-12-14 8 1 12 7 12 14Zm0 0c8-2 12-8 12-14-8 1-12 7-12 14Zm0 16c-8-2-12-8-12-14 8 1 12 7 12 14Zm0 0c8-2 12-8 12-14-8 1-12 7-12 14Zm0 16c-8-2-12-8-12-14 8 1 12 7 12 14Zm0 0c8-2 12-8 12-14-8 1-12 7-12 14Z"/></g>
     </svg>
     <ul class="reel__track">{{REEL}}{{REEL}}</ul>
@@ -103,7 +104,7 @@
   <div class="wrap">
     <dl class="hero__facts rv">
       <div><dt data-en="On the menu">في المنيو</dt><dd><span dir="ltr" data-count="{{ITEM_COUNT}}" data-suffix="+">{{ITEM_COUNT}}+</span> <span data-en="items">صنف</span></dd></div>
-      <div><dt data-en="Find us">وين</dt><dd data-en="Jerash">جرش</dd></div>
+      <div><dt data-en="Find us">وين</dt><dd data-en="{{C:cityEn}}">{{C:cityAr}}</dd></div>
     </dl>
   </div>
   <div class="ticker" aria-hidden="true"><div class="ticker__track">{{TICKER}}{{TICKER}}</div></div>
@@ -116,7 +117,7 @@
       <p class="eyebrow" data-en="Our selection">تشكيلتنا</p>
       <h2 id="catsTitle" class="h2" data-en="Something for every<br>moment of the day">لكل وقت بالنهار<br>إله طعمه</h2>
     </header>
-    <ul class="cats__grid">{{CAT_TILES}}<li class="tile tile--all rv"><a href="#menu"><span class="tile__no" dir="ltr">←</span><span class="tile__t" data-en="The full menu &amp; prices">المنيو الكامل بالأسعار</span><span class="tile__meta"><b dir="ltr">{{ITEM_TOTAL}}</b> <span data-en="items from the published boards">صنف من لوحات المنيو المنشورة</span></span><span class="tile__go">{{I_ARROW}}</span></a></li></ul>
+    <ul class="cats__grid">{{CAT_TILES}}<li class="tile tile--all rv"><a href="#menu"><span class="tile__no" dir="ltr">←</span><span class="tile__t" data-en="The full menu &amp; prices">المنيو الكامل بالأسعار</span><span class="tile__meta"><b dir="ltr">{{ITEM_TOTAL}}</b> <span data-en="{{C:allMetaEn}}">{{C:allMetaAr}}</span></span><span class="tile__go">{{I_ARROW}}</span></a></li></ul>
   </div>
 </section>
 
@@ -125,22 +126,22 @@
   <div class="wrap story__grid">
     <div class="story__media rv">
       <figure class="story__cover">
-        <img src="img/cover.webp" alt="غلاف صفحة الخبّازون الرسمي: سلة خبز وشعار الخبّازون وعبارة مخبوزاتنا طازجة ويومية" data-en-alt="Khabbazoun's official page cover: a bread basket, the Khabbazoun logo and the line 'our bakes are fresh and daily'" width="{{W_cover}}" height="{{H_cover}}" loading="lazy">
-        <figcaption data-en="From Khabbazoun's official page">من صفحة الخبّازون الرسمية</figcaption>
+        <img src="img/cover.webp" alt="{{C:coverAltAr}}" data-en-alt="{{C:coverAltEn}}" width="{{W_cover}}" height="{{H_cover}}" loading="lazy">
+        <figcaption data-en="{{C:coverCapEn}}">{{C:coverCapAr}}</figcaption>
       </figure>
-      <figure class="story__inset"><img src="img/g-bread.webp" alt="خبز طازج بالسمسم وكروسان" data-en-alt="Fresh sesame bread and a croissant" width="{{W_g-bread}}" height="{{H_g-bread}}" loading="lazy"></figure>
+      <figure class="story__inset"><img src="{{C:insetImg}}" alt="{{C:insetAltAr}}" data-en-alt="{{C:insetAltEn}}" {{INSET_WH}} loading="lazy"></figure>
     </div>
     <div class="story__copy">
       <p class="eyebrow rv" data-en="Our story">حكايتنا</p>
-      <h2 id="storyTitle" class="h2 rv" data-en="Every day,<br>a new story of flavor">كل يوم،<br>حكاية طعم جديد</h2>
-      <p class="statement" data-en="At Khabbazoun in Jerash, the day starts with the oven. From early morning we prepare breakfast, savory pastries and fresh bread, alongside a wide selection of oriental sweets, cakes, donuts, ma'amoul and petit fours.">في الخبّازون بجرش، اليوم بيبلّش من الفرن. من الصبح بدري بنجهّز الفطور والمعجنات والخبز الطازة، وجنبهم تشكيلة واسعة من الحلويات الشرقية والكيك والدونات والمعمول والبيتيفور.</p>
-      <p class="rv" data-en="Whether it's a quick breakfast on your way, a Friday table with the family, or a tray of sweets for a special occasion — you'll find what fits the moment here.">سواء كان فطور سريع وإنتو ع الطريق، أو سفرة جمعة مع العيلة، أو صينية حلو لمناسبة حلوة — بتلاقوا عنا اللي بيناسب اللحظة.</p>
-      <blockquote class="story__quote rv"><p data-en="“Our bakes are fresh and daily.”">«مخبوزاتنا طازجة ويومية»</p><cite data-en="— Khabbazoun">— الخبّازون</cite></blockquote>
+      <h2 id="storyTitle" class="h2 rv" data-en="{{C:storyTitleEn}}">{{C:storyTitleAr}}</h2>
+      <p class="statement" data-en="{{C:statementEn}}">{{C:statementAr}}</p>
+      <p class="rv" data-en="{{C:story2En}}">{{C:story2Ar}}</p>
+      <blockquote class="story__quote rv"><p data-en="{{C:quoteEn}}">{{C:quoteAr}}</p><cite data-en="{{C:citeEn}}">{{C:citeAr}}</cite></blockquote>
     </div>
   </div>
 </section>
 
-<div class="band" aria-hidden="true"><div class="band__track"><span>مخبوزاتنا طازجة ويومية</span><i>●</i><span lang="en">Fresh &amp; Daily</span><i>●</i><span>الخبّازون</span><i>●</i><span lang="en">Khabbazoun</span><i>●</i><span>مخبوزاتنا طازجة ويومية</span><i>●</i><span lang="en">Fresh &amp; Daily</span><i>●</i><span>الخبّازون</span><i>●</i><span lang="en">Khabbazoun</span><i>●</i><span>مخبوزاتنا طازجة ويومية</span><i>●</i><span lang="en">Fresh &amp; Daily</span><i>●</i><span>الخبّازون</span><i>●</i><span lang="en">Khabbazoun</span><i>●</i></div></div>
+<div class="band" aria-hidden="true"><div class="band__track">{{C:band}}</div></div>
 
 <!-- ═══════════ MENU ═══════════ -->
 <section class="menu" id="menu" aria-labelledby="menuTitle">
@@ -150,7 +151,7 @@
         <p class="eyebrow" data-en="The menu">المنيو</p>
         <h2 id="menuTitle" class="h2" data-en="Browse our menu">تصفّحوا المنيو</h2>
       </div>
-      <p class="menu__intro" data-en="Product photos are from Khabbazoun's own posts. Prices are as printed on the bakery's published menu boards (JOD) and may change — call to confirm.">الصور من منشورات الخبّازون نفسها، والأسعار كما وردت في لوحات المنيو المنشورة (بالدينار الأردني) وقابلة للتغيير — اتصلوا للتأكيد.</p>
+      <p class="menu__intro" data-en="{{C:menuIntroEn}}">{{C:menuIntroAr}}</p>
     </header>
   </div>
 
@@ -180,7 +181,7 @@
           <p class="eyebrow eyebrow--light rv" data-en="Favorites">من المفضّلين</p>
           <h2 id="featTitle" class="h2 h2--light" data-en="Hard to resist">صعب تقاوموها</h2>
         </div>
-        <p class="feat__line rv" data-en="Every item here is a real Khabbazoun product, photographed by the bakery.">كل صنف هون من منتجات الخبّازون الحقيقية، وبتصوير المخبز نفسه.</p>
+        <p class="feat__line rv" data-en="{{C:featLineEn}}">{{C:featLineAr}}</p>
       </header>
       {{FEATURED}}
       <div class="wrap feat__bar" aria-hidden="true"><span id="featBar"></span></div>
@@ -197,7 +198,7 @@
         <h2 id="socTitle" class="h2" dir="ltr">@{{IG}}</h2>
       </div>
       <div class="soc__cta">
-        <p data-en="Photos from Khabbazoun's own social media posts. Follow us for daily bakes and offers.">صور من منشورات الخبّازون على مواقع التواصل. تابعونا لتشوفوا خبز اليوم والعروض أول بأول.</p>
+        <p data-en="{{C:socNoteEn}}">{{C:socNoteAr}}</p>
         <a class="btn btn--dark" href="https://www.instagram.com/{{IG}}/" target="_blank" rel="noopener">{{I_IG}}<span data-en="Follow on Instagram">تابعونا على إنستغرام</span></a>
         {{FB_BTN}}
       </div>
@@ -211,18 +212,18 @@
   <div class="wrap contact__grid">
     <div class="contact__copy">
       <p class="eyebrow rv" data-en="Visit us">زورونا</p>
-      <h2 id="ctTitle" class="h2 rv" data-en="Find us in Jerash">بتلاقونا بجرش</h2>
+      <h2 id="ctTitle" class="h2 rv" data-en="{{C:contactTitleEn}}">{{C:contactTitleAr}}</h2>
       <ul class="clist rv">
         <li>
           <span class="clist__ic">{{I_PIN}}</span>
           <div><h3 data-en="Location">الموقع</h3>
             <p data-en="{{ADDRESS_EN}}">{{ADDRESS_AR}}</p>
-            <p class="muted"><span data-en="Plus code:">الرمز:</span> <span dir="ltr">{{PLUS}}</span> · <span data-en="Jerash, Jordan">جرش، الأردن</span></p></div>
+            <p class="muted"><span data-en="Plus code:">الرمز:</span> <span dir="ltr">{{PLUS}}</span> · <span data-en="{{C:cityCountryEn}}">{{C:cityCountryAr}}</span></p></div>
         </li>
         <li>
           <span class="clist__ic">{{I_CLOCK}}</span>
           <div><h3 data-en="Opening hours">ساعات العمل</h3>
-            <p><span data-en="Daily">يوميًا</span> · <span dir="ltr">6:30 AM – 12:00 AM</span></p>
+            <p><span data-en="Daily">يوميًا</span> · <span dir="ltr">{{C:hoursLine}}</span></p>
             <p class="muted" data-en="Approximate hours from public listings — call to confirm.">ساعات تقريبية حسب البيانات العامة — اتصلوا للتأكيد.</p></div>
         </li>
         <li>
@@ -254,7 +255,7 @@
       </div>
       <div class="map__frame" id="mapFrame" data-src="{{MAPS_EMBED}}"></div>
       <div class="map__card">
-        <p class="map__k" data-en="KHABBAZOUN · Jerash">الخبّازون · جرش</p>
+        <p class="map__k" data-en="{{C:mapKEn}}">{{C:mapKAr}}</p>
         <p class="map__v" dir="ltr">{{PLUS}}</p>
         <a class="btn btn--dark btn--sm" href="{{MAPS_URL}}" target="_blank" rel="noopener">{{I_PIN}}<span data-en="Open in Google Maps">افتحوا بخرائط Google</span></a>
       </div>
@@ -267,8 +268,8 @@
 <footer class="ftr">
   <div class="wrap ftr__grid">
     <div class="ftr__brand">
-      <img class="ftr__logo" src="img/logo-light.webp" alt="الخبّازون — KHABBAZOUN Bakery" width="{{W_logo-light}}" height="{{H_logo-light}}" loading="lazy">
-      <p data-en="A bakery in Jerash for breakfast, pastries, oriental sweets, cakes and more — fresh every day.">مخبز في جرش للفطور والمعجنات والحلويات الشرقية والكيك وأكثر — طازة كل يوم.</p>
+      <img class="ftr__logo" src="img/logo-light.webp" alt="{{C:logoAlt}}" width="{{W_logo-light}}" height="{{H_logo-light}}" loading="lazy">
+      <p data-en="{{C:footerBlurbEn}}">{{C:footerBlurbAr}}</p>
       <a class="ftr__ig" href="https://www.instagram.com/{{IG}}/" target="_blank" rel="noopener">{{I_IG}}<span dir="ltr">@{{IG}}</span></a>
     </div>
     <nav class="ftr__col" aria-label="روابط سريعة" data-en-aria-label="Quick links">
@@ -284,14 +285,14 @@
       <ul>
         <li><a href="tel:{{PHONE_INTL}}" dir="ltr">{{PHONE_DISPLAY}}</a></li>
         <li><a href="mailto:{{EMAIL}}" dir="ltr">{{EMAIL}}</a></li>
-        <li><span data-en="Jerash, Jordan">جرش، الأردن</span> · <span dir="ltr">{{PLUS}}</span></li>
-        <li><span data-en="Daily">يوميًا</span> <span dir="ltr">6:30 – 12:00</span></li>
+        <li><span data-en="{{C:cityCountryEn}}">{{C:cityCountryAr}}</span> · <span dir="ltr">{{PLUS}}</span></li>
+        <li><span data-en="Daily">يوميًا</span> <span dir="ltr">{{C:hoursShort}}</span></li>
       </ul>
     </div>
   </div>
-  <div class="ftr__giant" aria-hidden="true"><span>الخبّازون</span></div>
+  <div class="ftr__giant" aria-hidden="true"><span>{{C:giant}}</span></div>
   <div class="wrap ftr__base">
-    <p>© <span id="yr">2026</span> <span data-en="Khabbazoun Bakery. All rights reserved.">أفران الخبّازون. جميع الحقوق محفوظة.</span></p>
+    <p>© <span id="yr">2026</span> <span data-en="{{C:copyrightEn}}">{{C:copyrightAr}}</span></p>
     <a href="#home" class="ftr__top" data-en="Back to top ↑">للأعلى ↑</a>
   </div>
 </footer>
